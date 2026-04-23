@@ -44,7 +44,6 @@ data "aws_iam_policy_document" "readonly_test_policy" {
     actions = [
       "ec2:Describe*",
       "s3:ListAllMyBuckets",
-      "iam:GetRole",
       "iam:ListAttachedRolePolicies"
     ]
     resources = ["*"]
