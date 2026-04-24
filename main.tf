@@ -9,6 +9,18 @@ terraform {
   }
 }
 
+locals {
+  resource_prefix = "${var.name_prefix}-${var.environment}"
+  default_tags = merge(
+    {
+      Environment = var.environment
+      ManagedBy   = "Terraform"
+      Project     = var.name_prefix
+    },
+    var.common_tags
+  )
+}
+
 provider "aws" {
   region  = var.aws_region
   profile = var.aws_profile != "" ? var.aws_profile : null
@@ -51,14 +63,16 @@ data "aws_iam_policy_document" "readonly_test_policy" {
 }
 
 resource "aws_iam_role" "test_role" {
-  name               = "${var.name_prefix}-role"
+  name               = "${local.resource_prefix}-role"
   assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
+  tags               = local.default_tags
 }
 
 resource "aws_iam_policy" "readonly_test_policy" {
-  name        = "${var.name_prefix}-readonly-policy"
+  name        = "${local.resource_prefix}-readonly-policy"
   description = "Read-only policy created by the Terraform test configuration."
   policy      = data.aws_iam_policy_document.readonly_test_policy.json
+  tags        = local.default_tags
 }
 
 resource "aws_iam_role_policy_attachment" "test_attachment" {

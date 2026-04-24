@@ -10,8 +10,19 @@ variable "aws_profile" {
   default     = ""
 }
 
+variable "environment" {
+  description = "Deployment environment name such as dev, qa, or prod."
+  type        = string
+}
+
 variable "name_prefix" {
   description = "Prefix used for IAM resource names created by this test config."
   type        = string
   default     = "terraform-test"
+}
+
+variable "common_tags" {
+  description = "Common tags applied to supported AWS resources."
+  type        = map(string)
+  default     = {}
 }
