@@ -63,7 +63,7 @@ data "aws_iam_policy_document" "readonly_test_policy" {
 }
 
 resource "aws_iam_role" "test_role" {
-  name               = "${local.resource_prefix}-role"
+  name               = "${local.resource_prefix}-role-test2"
   assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
   tags               = local.default_tags
 }
